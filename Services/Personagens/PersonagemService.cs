@@ -11,7 +11,7 @@ namespace AppRpgEtec.Services.Personagens
     public class PersonagemService : Request
     {
         private readonly Request _request;
-        private const string apiUrlBase = "dbjer.azurewebsites.net/Personagens";
+        private const string apiUrlBase = "https://dbjer.azurewebsites.net/Personagens";
 
         private string _token;
 
@@ -26,7 +26,7 @@ namespace AppRpgEtec.Services.Personagens
             return await _request.PostReturnIntAsync(apiUrlBase,p,_token);
         }
 
-        public async Task<ObservableCollection<Personagem>> GetPersonagemsAsync()
+        public async Task<ObservableCollection<Personagem>> GetPersonagensAsync()
         {
             string urlComplementar = string.Format("{0}", "/GetAll");
             ObservableCollection<Models.Personagens.Personagem> listaPersonagens = await _request.GetAsync<ObservableCollection

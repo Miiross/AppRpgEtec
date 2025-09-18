@@ -11,7 +11,7 @@ namespace AppRpgEtec.Services.Usuarios
     {
         private readonly Request _request;
         private const string _apiUrlBase 
-            = "https://rpgluiz2025-2.azurewebsites.net/Usuarios";
+            = "https://dbjer.azurewebsites.net/Usuarios";
         
 
         public UsuarioService()

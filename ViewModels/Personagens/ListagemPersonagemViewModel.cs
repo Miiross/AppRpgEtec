@@ -15,13 +15,13 @@ namespace AppRpgEtec.ViewModels.Personagens
     {
         private PersonagemService pService;
 
-        public ObservableCollection<Personagem> Personagems { get; set; }
+        public ObservableCollection<Personagem> Personagens { get; set; }
 
         public ListagemPersonagemViewModel()
         {
             string token = Preferences.Get("UsuarioToken", string.Empty);
             pService = new PersonagemService(token);
-            Personagems = new ObservableCollection<Personagem>();
+            Personagens = new ObservableCollection<Personagem>();
 
             _ = ObterPersonagens();
 
@@ -36,8 +36,8 @@ namespace AppRpgEtec.ViewModels.Personagens
         {
             try
             {
-                Personagems = await pService.GetPersonagemsAsync();
-                OnPropertyChanged(nameof(Personagems));
+                Personagens = await pService.GetPersonagensAsync();
+                OnPropertyChanged(nameof(Personagens));
             }
             catch (Exception ex)
             {
@@ -80,7 +80,7 @@ namespace AppRpgEtec.ViewModels.Personagens
 
         private Personagem personagemSelecionado;
 
-        public Personagem PersonagemSeleiconado
+        public Personagem PersonagemSelecionado
         {
             get { return personagemSelecionado; }
             set
