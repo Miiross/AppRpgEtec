@@ -54,7 +54,7 @@ namespace AppRpgEtec.ViewModels.Personagens
             set
             {
                 id = value;
-                OnPropertyChanged();
+                OnPropertyChanged(nameof(Id));
             }
         }
         public string Nome
@@ -63,7 +63,7 @@ namespace AppRpgEtec.ViewModels.Personagens
             set
             {
                 nome = value;
-                OnPropertyChanged();
+                OnPropertyChanged(nameof(Nome));
             }
         }
 
@@ -73,7 +73,7 @@ namespace AppRpgEtec.ViewModels.Personagens
             set
             {
                 pontosVida = value;
-                OnPropertyChanged();
+                OnPropertyChanged(nameof(PontosVida));
             }
         }
 
@@ -83,7 +83,7 @@ namespace AppRpgEtec.ViewModels.Personagens
             set
             {
                 forca = value;
-                OnPropertyChanged();
+                OnPropertyChanged(nameof(Forca));
             }
         }
 
@@ -93,7 +93,7 @@ namespace AppRpgEtec.ViewModels.Personagens
             set
             {
                 defesa = value;
-                OnPropertyChanged();
+                OnPropertyChanged(nameof(Defesa));
             }
         }
 
@@ -103,7 +103,7 @@ namespace AppRpgEtec.ViewModels.Personagens
             set
             {
                 inteligencia = value;
-                OnPropertyChanged();
+                OnPropertyChanged(nameof(Inteligencia));
             }
         }
 
@@ -113,7 +113,7 @@ namespace AppRpgEtec.ViewModels.Personagens
             set
             {
                 disputas = value;
-                OnPropertyChanged();
+                OnPropertyChanged(nameof(Disputas));
             }
         }
 
@@ -123,7 +123,7 @@ namespace AppRpgEtec.ViewModels.Personagens
             set
             {
                 vitorias = value;
-                OnPropertyChanged();
+                OnPropertyChanged(nameof(Vitorias));
             }
         }
 
@@ -133,7 +133,7 @@ namespace AppRpgEtec.ViewModels.Personagens
             set
             {
                 derrotas = value;
-                OnPropertyChanged();
+                OnPropertyChanged(nameof(Derrotas));
             }
         }
 
@@ -147,7 +147,7 @@ namespace AppRpgEtec.ViewModels.Personagens
                 if (value != null)
                 {
                     listaTiposClasse = value;
-                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(ListaTiposClasse));
                 }
             }
         }
@@ -158,14 +158,16 @@ namespace AppRpgEtec.ViewModels.Personagens
             try
             {
                 ListaTiposClasse = new ObservableCollection<TipoClasse>();
-                ListaTiposClasse.Add(new TipoClasse() { Id = 1, Descricao = "Cavaeleiro" });
+                ListaTiposClasse.Add(new TipoClasse() { Id = 1, Descricao = "Cavaleiro" });
                 ListaTiposClasse.Add(new TipoClasse() { Id = 2, Descricao = "Mago" });
                 ListaTiposClasse.Add(new TipoClasse() { Id = 3, Descricao = "Clerigo" });
                 OnPropertyChanged(nameof(ListaTiposClasse));
             }
             catch (Exception ex)
             {
-                await Application.Current.MainPage.DisplayAlert("Ops", ex.Message + " Detalhes: " + ex.InnerException, "Ok");
+                await Application.Current.MainPage
+
+                    .DisplayAlert("Ops", ex.Message + " Detalhes: " + ex.InnerException, "Ok");
             }
         }
 
@@ -179,7 +181,7 @@ namespace AppRpgEtec.ViewModels.Personagens
                 if (value != null)
                 {
                     tipoClasseSelecionado = value;
-                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(TipoClasseSelecionado));
                 }
             }
         }
@@ -209,15 +211,31 @@ namespace AppRpgEtec.ViewModels.Personagens
 
                     await Shell.Current.GoToAsync("..");
                 }
+
+
                 else
-                {
+
                     await pService.PutPersonagemAsync(model);
-                    await Application.Current.MainPage.DisplayAlert("Mensagem", "Dados salvos com sucesso", "Ok");
-                }
+
+
+
+                await Application.Current.MainPage
+
+                       .DisplayAlert("Mensagem", "Dados salvos com sucesso!", "Ok");
+
+
+
+                await Shell.Current.GoToAsync(".."); //Remove a página atual da pilha de páginas                 
+
             }
+
             catch (Exception ex)
+
             {
-                await Application.Current.MainPage.DisplayAlert("Ops", ex.Message + " Detalhes: " + ex.InnerException, "Ok");
+
+                await Application.Current.MainPage
+
+                    .DisplayAlert("Ops", ex.Message + " Detalhes: " + ex.InnerException, "Ok");
             }
         }
 
@@ -237,24 +255,39 @@ namespace AppRpgEtec.ViewModels.Personagens
                 this.Vitorias = p.Vitorias;
                 this.Id = p.Id;
 
-                TipoClasseSelecionado = this.listaTiposClasse.FirstOrDefault(tClasse => tClasse.Id == (int)p.Classe);
+                TipoClasseSelecionado = this.ListaTiposClasse
+                .FirstOrDefault(tClasse => tClasse.Id == (int)p.Classe);
             }
             catch (Exception ex)
             {
-                await Application.Current.MainPage.DisplayAlert("Ops", ex.Message + " Detalhes: " + ex.InnerException, "Ok");
+                await Application.Current.MainPage
+                    .DisplayAlert("Ops", ex.Message + " Detalhes: " + ex.InnerException, "Ok");
             }
         }
 
-        private string personagemSelecionadoId;
-
-        public string PersonagemSelecionadoId //CTRL + R,E
+        private string personagemSelecionadoId;//CTRL + R,E
+        public string PersonagemSelecionadoId
         {
             set
             {
-                if (value != null) 
-                { 
+                if (value != null)
+                {
                     personagemSelecionadoId = Uri.UnescapeDataString(value);
                     CarregarPersonagem();
+                }
+            }
+        }
+
+        private Personagem personagemSelecionado;
+        public Personagem PersonagemSelecionado
+        {
+            get { return personagemSelecionado; }
+            set
+            {
+                if (value != null)
+                {
+                    personagemSelecionado = value;
+                    Shell.Current.GoToAsync($"cadPersonagem?pId={personagemSelecionado.Id}");
                 }
             }
         }

@@ -11,7 +11,7 @@ public partial class ListagemView : ContentPage
 
 		viewModel = new ListagemPersonagemViewModel();
 		BindingContext = viewModel;
-		Title = "Personagens = App Rpg Etec";
+		Title = "Armas - App Rpg Etec";
 
 		
 
